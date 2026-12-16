@@ -1,0 +1,201 @@
+{
+  "serviceCode": "REAKTIVASI_PBI_JKN",
+  "regionCode": "3374",
+  "regionName": "Kota Semarang",
+  "unitCode": "DINSOS_SMG",
+  "version": "2026-1",
+  "effectiveFrom": "2026-02-18T00:00:00+07:00",
+  "primaryUrl": "https://ppid.semarangkota.go.id/cara-reaktivasi-kepesertaan-bpjs-kesehatan-pbi-yang-tidak-aktif/",
+  "requirements": [
+    "Kartu Keluarga (KK)",
+    "Surat Keterangan Membutuhkan Layanan Kesehatan dari Fasilitas Kesehatan Tingkat Pertama (FKTP)",
+    "Fotokopi KTP (sesuai Lampiran IV Standar Pelayanan Dinsos Kota Semarang)",
+    "Surat Domisili RT/RW atau DPP-5 dari Kelurahan (sesuai Lampiran IV Standar Pelayanan Dinsos Kota Semarang)"
+  ],
+  "officialChannels": [
+    {
+      "nama": "Dinas Sosial Kota Semarang",
+      "keterangan": "Jl. Pemuda No. 148, Semarang. Telepon: (024) 3569040, 3549547, 3568540. Email: dinsossemarang@gmail.com (SK 2025 hal. 20) / dinassosial@semarangkota.go.id (Lampiran IV id=43). Jam loket pada Lampiran IV id=43 (perlu konfirmasi terbaru): Senin–Kamis 08.00–14.00 WIB, Jumat 08.00–12.00 WIB.",
+      "tautan": "https://dinsos.semarangkota.go.id/"
+    },
+    {
+      "nama": "Layanan Pengaduan Resmi Dinas Sosial Kota Semarang",
+      "keterangan": "Call Center 112, surat/kotak saran kepada Kepala Dinas Sosial Kota Semarang (Jl. Pemuda No. 148 Semarang), atau formulir aduan di website resmi Dinas Sosial Kota Semarang.",
+      "tautan": "https://dinsos.semarangkota.go.id/aduan/create"
+    },
+    {
+      "nama": "Aplikasi Mobile JKN & BPJS Kesehatan",
+      "keterangan": "Pantau status kepesertaan JKN melalui Aplikasi Mobile JKN atau hubungi kanal resmi BPJS Kesehatan setempat.",
+      "tautan": "https://ppid.semarangkota.go.id/cara-reaktivasi-kepesertaan-bpjs-kesehatan-pbi-yang-tidak-aktif/"
+    }
+  ],
+  "staticFaq": [
+    {
+      "pertanyaan": "Apa saja syarat dokumen untuk mengurus reaktivasi PBI JKN di Kota Semarang?",
+      "ringkasan": "Panduan PPID Kota Semarang (18 Feb 2026) mensyaratkan Kartu Keluarga (KK) dan Surat Keterangan Membutuhkan Layanan Kesehatan dari FKTP. SK Standar Pelayanan Dinsos Kota Semarang No. 000.8.3.4/1371/2025 Lampiran IV juga mencantumkan Fotokopi KTP, Fotokopi KK, Surat Domisili RT/RW atau DPP-5 dari Kelurahan, dan Surat Rujukan/Sakit/Hamil/Kontrol bila rawat jalan/inap.",
+      "rujukan": "PPID Kota Semarang (18 Feb 2026) & SK Kadinsos Semarang No. 000.8.3.4/1371/2025 Lampiran IV hal. 18"
+    },
+    {
+      "pertanyaan": "Berapa biaya dan lama waktu pelayanan di Dinas Sosial Kota Semarang?",
+      "ringkasan": "Layanan gratis (tidak dipungut biaya). Standar waktu penyelesaian di loket Dinas Sosial adalah 30 menit setiap hari kerja sejak berkas diterima dan dinyatakan lengkap (untuk penerbitan Surat Permohonan Reaktifasi PBI ke BPJS atau Surat Pengantar Rekomendasi UHC).",
+      "rujukan": "SK Kadinsos Semarang No. 000.8.3.4/1371/2025 Lampiran IV No. 4–6, hal. 19"
+    },
+    {
+      "pertanyaan": "Apakah kepesertaan PBI JKN pasti langsung aktif besok?",
+      "ringkasan": "Tanggal aktivasi akhir belum dapat dipastikan dari standar loket Dinsos saja, karena pengaktifan kembali memerlukan verifikasi lanjutan dan pemrosesan oleh BPJS Kesehatan serta penetapan Kementerian Sosial. Pantau status melalui Aplikasi Mobile JKN atau konfirmasi ke Dinas Sosial / BPJS Kesehatan setempat.",
+      "rujukan": "PPID Kota Semarang (18 Feb 2026), SK Kadinsos Semarang Lampiran IV hal. 18–19, & Permensos No. 3 Tahun 2026 Pasal 20"
+    },
+    {
+      "pertanyaan": "Berapa batas waktu pengajuan reaktivasi sejak kepesertaan PBI dihapus?",
+      "ringkasan": "Berdasarkan Permensos No. 3 Tahun 2026 Pasal 21 ayat (1), peserta PBI Jaminan Kesehatan yang dihapus namun masih layak membutuhkan layanan kesehatan dapat diaktifkan kembali paling lama 6 (enam) bulan sejak dihapus.",
+      "rujukan": "Permensos RI No. 3 Tahun 2026 Pasal 21 ayat (1), hal. 13–14"
+    }
+  ],
+  "chunks": [
+    {
+      "id": "ppid-smg-2026-langkah",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "Panduan PPID Kota Semarang — Cara Reaktivasi Kepesertaan BPJS Kesehatan PBI yang Tidak Aktif (18 Feb 2026)",
+      "sectionRef": "Langkah Reaktivasi JKN PBI JK",
+      "url": "https://ppid.semarangkota.go.id/cara-reaktivasi-kepesertaan-bpjs-kesehatan-pbi-yang-tidak-aktif/",
+      "topic": "syarat",
+      "keywords": ["syarat", "berkas", "dokumen", "langkah", "cara", "fktp", "kartu keluarga", "kk", "dinas sosial", "mobile jkn"],
+      "content": "Peserta Penerima Bantuan Iuran Jaminan Kesehatan (PBI JK) yang mendapati status kepesertaan tidak aktif dapat melakukan reaktivasi melalui tahapan berikut: (1) Datangi Fasilitas Kesehatan Tingkat Pertama (FKTP) untuk memperoleh Surat Keterangan Membutuhkan Layanan Kesehatan; (2) Ajukan permohonan reaktivasi ke Dinas Sosial dengan membawa Kartu Keluarga dan surat keterangan dari FKTP; (3) Petugas akan melakukan verifikasi dan validasi data sesuai ketentuan yang berlaku; (4) Pantau perkembangan proses reaktivasi melalui Aplikasi Mobile JKN. Pastikan data kependudukan telah sesuai dan aktif agar proses reaktivasi berjalan lancar."
+    },
+    {
+      "id": "dinsos-smg-l4-dasar-hukum",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "SK Kepala Dinas Sosial Kota Semarang No. 000.8.3.4/1371/2025 (19 Mei 2025) — Standar Pelayanan Dinas Sosial Kota Semarang",
+      "sectionRef": "Lampiran IV No. 1 Dasar Hukum, hal. 17",
+      "url": "https://dinsos.semarangkota.go.id/materi/downloadform?id=48",
+      "topic": "umum",
+      "keywords": ["dasar hukum", "permensos 21", "21 tahun 2019", "dtks", "pp 76", "uu 40", "dicabut", "regulasi lama"],
+      "content": "Dasar hukum Standar Pelayanan Reaktifasi PBI dan Rekomendasi UHC di Dinas Sosial Kota Semarang (SK 19 Mei 2025) antara lain: PP Nomor 2 Tahun 2018 tentang Standar Pelayanan Minimal; Permendagri Nomor 59 Tahun 2021; Permensos Nomor 9 Tahun 2018; UU Nomor 40 Tahun 2004 tentang Sistem Jaminan Sosial Nasional; UU Nomor 13 Tahun 2011 tentang Penanganan Fakir Miskin; Kepmensos Nomor 76 Tahun 2013; PP Nomor 76 Tahun 2015 tentang perubahan PP 101 Tahun 2012 tentang PBI Jaminan Kesehatan; Peraturan Menteri Sosial Nomor 21 Tahun 2019 tentang Persyaratan dan Tata Cara Perubahan Data PBI Jaminan Kesehatan; Surat Sekjen Pusdatin Kemensos Nomor S-2005/1.7/01/7/2019 perihal Data PBI JK tidak masuk DTKS; dan Surat Kemensos Nomor 2080/1.7/DI.01/9/2022 perihal Petunjuk Pelaksanaan Pengaktifan Peserta PBI JK."
+    },
+    {
+      "id": "ppid-smg-2026-alih-segmen",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "Panduan PPID Kota Semarang — Cara Reaktivasi Kepesertaan BPJS Kesehatan PBI yang Tidak Aktif (18 Feb 2026)",
+      "sectionRef": "Alih Segmen Kepesertaan JKN PBI JK",
+      "url": "https://ppid.semarangkota.go.id/cara-reaktivasi-kepesertaan-bpjs-kesehatan-pbi-yang-tidak-aktif/",
+      "topic": "alur",
+      "keywords": ["alih segmen", "mandiri", "ppu", "pekerja", "masa tunggu", "14 hari", "langsung aktif", "mampu"],
+      "content": "Selain reaktivasi PBI JK, peserta juga dapat memilih alih segmen kepesertaan JKN sesuai kondisi: (1) Beralih ke JKN Mandiri bagi peserta yang telah memiliki kemampuan ekonomi, bebas memilih kelas perawatan, dan setelah alih segmen selesai kepesertaan JKN langsung aktif pada hari yang sama tanpa masa tunggu 14 hari; (2) Beralih ke Peserta Pekerja Penerima Upah (PPU) bagi peserta yang telah bekerja, di mana pemberi kerja menanggung pembayaran iuran JKN sesuai ketentuan yang berlaku."
+    },
+    {
+      "id": "dinsos-smg-l4-syarat",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "SK Kepala Dinas Sosial Kota Semarang No. 000.8.3.4/1371/2025 (19 Mei 2025) — Standar Pelayanan Dinas Sosial Kota Semarang",
+      "sectionRef": "Lampiran IV No. 2 Persyaratan Pelayanan (Reaktifasi PBI & Rekomendasi UHC), hal. 18",
+      "url": "https://dinsos.semarangkota.go.id/materi/downloadform?id=48",
+      "topic": "syarat",
+      "keywords": ["syarat", "persyaratan", "ktp", "kk", "kartu keluarga", "domisili", "rt", "rw", "dpp-5", "kelurahan", "rujukan", "sakit", "hamil", "kontrol", "rawat jalan", "rawat inap", "uhc"],
+      "content": "Persyaratan pelayanan Layanan Reaktifasi PBI dan Rekomendasi UHC di Dinas Sosial Kota Semarang: (a) Foto Copy KTP; (b) Foto Copy KK; (c) Surat Domisili RT/RW atau DPP-5 dari Kelurahan; (d) Surat Rujukan/Sakit/Hamil/Kontrol dsb (Jika Rawat Jalan/Inap). Untuk Layanan Pengaduan dan Back Office persyaratannya: (a) Foto Copy KTP; (b) Foto Copy KK."
+    },
+    {
+      "id": "dinsos-smg-l4-prosedur",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "SK Kepala Dinas Sosial Kota Semarang No. 000.8.3.4/1371/2025 (19 Mei 2025) — Standar Pelayanan Dinas Sosial Kota Semarang",
+      "sectionRef": "Lampiran IV No. 3 Sistem, Mekanisme, dan Prosedur, hal. 18–19",
+      "url": "https://dinsos.semarangkota.go.id/materi/downloadform?id=48",
+      "topic": "alur",
+      "keywords": ["alur", "prosedur", "mekanisme", "siks-ng", "sim-uhc", "back office", "bpjs", "rekomendasi uhc", "pns", "polri", "tni", "ppu", "tidak layak"],
+      "content": "Mekanisme dan prosedur Layanan Reaktifasi PBI dan Rekomendasi UHC: (1) Pemohon datang ke tempat pelayanan membawa berkas permohonan; (2) Petugas Layanan memeriksa kelengkapan dan kebenaran dokumen; (3) Petugas Layanan mengirim data ke Petugas Back Office untuk verifikasi data dokumen; (4) Petugas Back Office memverifikasi data melalui Web SIKS-NG dan SIM-UHC; (5) Petugas Back Office: (a) berkoordinasi dengan BPJS untuk verifikasi tingkat lanjut bila pemohon layak Reaktifasi PBI — jika BPJS menyatakan layak maka diproses Reaktifasi PBI, jika tidak maka diproses Rekomendasi UHC; (b) memberi arahan memproses Rekomendasi UHC bila tidak layak Reaktifasi PBI pada SIKS-NG dan SIM-UHC; (c) memberi arahan mendaftar Mandiri atau melalui bagian Kepegawaian jika ditemukan anggota keluarga PNS/POLRI/TNI/Pejabat Pemerintah; (d) memberi arahan mendaftar melalui HRD/Kepegawaian jika ditemukan anggota keluarga peserta PPU."
+    },
+    {
+      "id": "dinsos-smg-l4-waktu-biaya-produk",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "SK Kepala Dinas Sosial Kota Semarang No. 000.8.3.4/1371/2025 (19 Mei 2025) — Standar Pelayanan Dinas Sosial Kota Semarang",
+      "sectionRef": "Lampiran IV No. 4–6 Jangka Waktu, Biaya, dan Produk Layanan, hal. 19",
+      "url": "https://dinsos.semarangkota.go.id/materi/downloadform?id=48",
+      "topic": "tenggat",
+      "keywords": ["waktu", "lama", "durasi", "sla", "30 menit", "tenggat", "biaya", "tarif", "gratis", "produk", "surat", "rekomendasi uhc", "puskesmas", "dinas kesehatan"],
+      "content": "Jangka waktu penyelesaian Layanan Reaktifasi PBI dan Rekomendasi UHC di Dinas Sosial Kota Semarang adalah 30 (tiga puluh) menit setiap hari kerja sejak berkas diterima dan dinyatakan lengkap oleh petugas layanan. Biaya/tarif: Gratis / tidak dipungut biaya. Produk layanan yang dihasilkan adalah: (1) Surat Permohonan Reaktifasi PBI yang dikirim ke BPJS melalui Telegram; (2) Surat Pengantar Rekomendasi UHC yang dibawa pemohon untuk kelengkapan pendaftaran UHC melalui Puskesmas dan Dinas Kesehatan."
+    },
+    {
+      "id": "dinsos-smg-l4-jam-dan-masa-berlaku",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "Lampiran IV Terpisah Standar Pelayanan Reaktifasi PBI dan Rekomendasi UHC — Dinas Sosial Kota Semarang (Unggah 25 Jul 2024, Tanpa Nomor SK)",
+      "sectionRef": "Lampiran IV No. 11, 14, 16–17 Pengaduan, Keamanan Data, Masa Berlaku, dan Waktu Pelayanan, hal. 4–5",
+      "url": "https://dinsos.semarangkota.go.id/materi/downloadform?id=43",
+      "topic": "kanal",
+      "verificationNote": "Informasi jam pelayanan loket, masa berlaku dokumen 1 bulan, dan kontak pada rujukan ini berasal dari Lampiran IV terpisah (unggah 25 Jul 2024, tanpa nomor/tanggal SK) yang tidak lagi tercantum di SK Kadinsos Mei 2025; mohon konfirmasi jam loket dan ketentuan terbaru langsung ke Dinas Sosial Kota Semarang.",
+      "keywords": ["jam", "buka", "loket", "jadwal", "hari kerja", "senin", "jumat", "masa berlaku", "1 bulan", "kontak", "alamat", "telepon", "pengaduan", "112", "pemuda"],
+      "content": "Pada Lampiran IV terpisah Dinas Sosial Kota Semarang (unggah 25 Jul 2024, tanpa nomor SK; disarankan konfirmasi jam loket terbaru): waktu pelayanan Senin sampai Kamis pukul 08.00–14.00 dan Jumat pukul 08.00–12.00; masa berlaku dokumen Surat Permohonan Reaktifasi PBI dan Rekomendasi UHC maksimal 1 bulan sejak diterbitkan; data pemohon tidak disebarkan sesuai SOP. Pengaduan, saran, dan masukan dapat disampaikan ke Kepala Dinas Sosial Kota Semarang, Jl. Pemuda No. 148 Semarang, Telepon (024) 3569040 / 3549547 / 3568540, Call Center 112, Email dinassosial@semarangkota.go.id (pada SK 2025 hal. 20 tercantum dinsossemarang@gmail.com), website dinsos.semarangkota.go.id, Twitter @dinsosSMG, atau Instagram @dinsoskotasmg."
+    },
+    {
+      "id": "dinsos-smg-l6-slrt",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "SK Kepala Dinas Sosial Kota Semarang No. 000.8.3.4/1371/2025 (19 Mei 2025) — Standar Pelayanan Dinas Sosial Kota Semarang",
+      "sectionRef": "Lampiran VI No. 2–6 Standar Pelayanan Puskesos SLRT, hal. 28–29",
+      "url": "https://dinsos.semarangkota.go.id/materi/downloadform?id=48",
+      "topic": "alur",
+      "keywords": ["slrt", "puskesos", "belum terdaftar", "dtks", "sktm", "kurang mampu", "kelurahan", "nik", "resi keluhan"],
+      "content": "Bagi warga yang belum terdaftar di DTKS, dapat mengakses Layanan Puskesos SLRT dengan syarat Fotokopi KK dan Surat Keterangan Kurang Mampu dari Kelurahan. Petugas Front Office (FO) di tingkat desa/kelurahan mengumpulkan profil/data dasar warga untuk dimasukan ke dalam DTKS melalui mekanisme verifikasi dan validasi SIKS-NG, dan setiap warga yang mengeluh diberikan surat resi keluhan oleh FO. Jika warga belum memiliki NIK ataupun KK, petugas FO mencetak surat rekomendasi pengurusan NIK/KK terlebih dahulu. Waktu penyelesaian di loket SLRT adalah 30 (tiga puluh) menit sejak berkas diterima dan dinyatakan lengkap, gratis, dengan produk berupa Keterangan Individu/Keluarga Terdaftar DTKS (untuk pengurusan KIP, BPJS Kesehatan PBI, JKN, dan JKSS, PKH, dan bidang lainnya)."
+    },
+    {
+      "id": "permensos-3-2026-pasal-4-7",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "Peraturan Menteri Sosial RI Nomor 3 Tahun 2026 tentang Persyaratan dan Tata Cara Perubahan Data PBI Jaminan Kesehatan (Diundangkan 22 Jan 2026)",
+      "sectionRef": "Pasal 4, Pasal 7, dan Pasal 32 (Sumber DTSEN, Syarat Peserta, dan Pencabutan Permensos 21/2019), hal. 5–6 & 18",
+      "url": "https://peraturan.bpk.go.id/Details/344537/permensos-no-3-tahun-2026",
+      "topic": "syarat",
+      "keywords": ["permensos", "2026", "dtsen", "dtks", "syarat", "wni", "nik", "darurat", "bencana", "dasar hukum", "dicabut"],
+      "content": "Permensos Nomor 3 Tahun 2026 (mencabut Permensos Nomor 21 Tahun 2019 sesuai Pasal 32) menetapkan bahwa PBI Jaminan Kesehatan bersumber dari Data Tunggal Sosial dan Ekonomi Nasional (DTSEN), serta dapat didasarkan pada kondisi kebencanaan, Pemerlu Pelayanan Kesejahteraan Sosial (PPKS) tidak tertangani, kondisi kedaruratan/mengancam keselamatan, atau kebijakan Pemerintah (Pasal 4). Syarat peserta PBI Jaminan Kesehatan meliputi: (a) penduduk warga negara Indonesia; (b) memiliki NIK; dan (c) terdapat dalam DTSEN atau memenuhi kondisi kedaruratan pada Pasal 4 ayat (2) (Pasal 7 ayat 1)."
+    },
+    {
+      "id": "permensos-3-2026-pasal-20",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "Peraturan Menteri Sosial RI Nomor 3 Tahun 2026 tentang Persyaratan dan Tata Cara Perubahan Data PBI Jaminan Kesehatan (Diundangkan 22 Jan 2026)",
+      "sectionRef": "Pasal 20 ayat (1)–(11) Mekanisme Pengaktifan Kembali (Reaktivasi) PBI Jaminan Kesehatan, hal. 12–13",
+      "url": "https://peraturan.bpk.go.id/Details/344537/permensos-no-3-tahun-2026",
+      "topic": "aktivasi",
+      "keywords": ["aktivasi", "aktif", "kapan aktif", "besok", "pasti", "pasal 20", "faskes", "surat keterangan", "bpjs", "kemensos", "langsung menerima layanan"],
+      "content": "Pasal 20 Permensos No. 3 Tahun 2026 mengatur bahwa peserta PBI Jaminan Kesehatan yang dihapuskan namun masih layak membutuhkan layanan kesehatan (layanan medis dan bantuan iuran) melapor ke desa/kelurahan atau dinas sosial kabupaten/kota dengan membawa surat keterangan layak membutuhkan layanan kesehatan dari fasilitas kesehatan untuk mendapatkan surat keterangan pengaktifan kembali dari dinas sosial. Kedua surat disampaikan ke kantor BPJS Kesehatan kabupaten/kota setempat oleh peserta/perwakilan atau melalui sistem informasi Dinsos/Kemensos. Jika lewat aplikasi Kemensos, Kemensos memeriksa kelengkapan sebelum diteruskan ke BPJS Kesehatan setempat. Kantor BPJS Kesehatan setempat memeriksa dan memproses pengaktifan kembali melalui sistem informasinya; setelah diaktifkan kembali, peserta dapat langsung menerima layanan kesehatan, lalu pengaktifan kembali ditetapkan oleh Kementerian Sosial."
+    },
+    {
+      "id": "permensos-3-2026-pasal-21",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "Peraturan Menteri Sosial RI Nomor 3 Tahun 2026 tentang Persyaratan dan Tata Cara Perubahan Data PBI Jaminan Kesehatan (Diundangkan 22 Jan 2026)",
+      "sectionRef": "Pasal 21 ayat (1)–(6) Batas Waktu 6 Bulan, Perbaikan DTSEN, Penyakit Kronis/Katastropik, dan Batas Pengaktifan Ulang, hal. 13–14",
+      "url": "https://peraturan.bpk.go.id/Details/344537/permensos-no-3-tahun-2026",
+      "topic": "aktivasi",
+      "keywords": ["6 bulan", "batas waktu", "dihapus", "nonaktif", "kronis", "katastropik", "cuci darah", "dokter", "perbaikan data", "dtsen", "2 kali", "sekali", "reaktivasi ulang", "pasal 21"],
+      "content": "Ketentuan Pasal 21 Permensos No. 3 Tahun 2026: (1) Peserta PBI yang dihapus namun masih layak membutuhkan layanan kesehatan dapat diaktifkan kembali paling lama 6 (enam) bulan sejak dihapus; (2) Setelah diaktifkan kembali, peserta wajib memperbaiki data dirinya dengan melapor ke desa/kelurahan atau dinas sosial paling banyak 2 (dua) kali periode pemutakhiran DTSEN; (3) Apabila belum memperbaiki data selama 2 kali periode pemutakhiran DTSEN, peserta tetap dapat aktif kepesertaannya dan memperoleh layanan kesehatan sepanjang memiliki penyakit kronis atau katastropik berdasarkan surat keterangan dokter di fasilitas kesehatan (ayat 3–4); (4) Jika tidak memperbaiki data sesuai kewajiban tersebut dan tidak termasuk pengecualian medis, kepesertaan akan dinonaktifkan (ayat 5); (5) Peserta yang telah dihapus dan telah diberikan pengaktifan kembali tidak dapat diberikan pengaktifan kembali lagi (ayat 6)."
+    },
+    {
+      "id": "permensos-3-2026-pasal-27-30",
+      "serviceCode": "REAKTIVASI_PBI_JKN",
+      "regionCode": "3374",
+      "version": "2026-1",
+      "documentTitle": "Peraturan Menteri Sosial RI Nomor 3 Tahun 2026 tentang Persyaratan dan Tata Cara Perubahan Data PBI Jaminan Kesehatan (Diundangkan 22 Jan 2026)",
+      "sectionRef": "Pasal 27–30 Perbaikan Data PBI Jaminan Kesehatan, hal. 16–18",
+      "url": "https://peraturan.bpk.go.id/Details/344537/permensos-no-3-tahun-2026",
+      "topic": "umum",
+      "keywords": ["perbaikan data", "ubah nama", "domisili", "pindah alamat", "tanggal lahir", "jenis kelamin", "nik bayi", "dukcapil", "pasal 27"],
+      "content": "Berdasarkan Pasal 27–30 Permensos No. 3 Tahun 2026, perbaikan data PBI Jaminan Kesehatan meliputi perubahan domisili, perubahan nama, perubahan tanggal lahir, perbaikan jenis kelamin, dan perbaikan NIK (khusus perbaikan NIK diperuntukkan bagi bayi yang dilahirkan dari ibu kandung terdaftar PBI Jaminan Kesehatan). Perbaikan data bersumber dari data kependudukan Dukcapil dan dapat diusulkan melalui BPJS Kesehatan (dengan menunjukkan dokumen kependudukan sah) maupun melalui Dinas Sosial kabupaten/kota lewat verifikasi dan validasi DTSEN."
+    }
+  ]
+}

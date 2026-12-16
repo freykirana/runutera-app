@@ -1,0 +1,362 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String      @id
+  name          String
+  email         String
+  emailVerified Boolean     @default(false)
+  image         String?
+  createdAt     DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime    @updatedAt @db.Timestamptz(3)
+  role          String?
+  banned        Boolean?    @default(false)
+  banReason     String?
+  banExpires    DateTime?   @db.Timestamptz(3)
+  sessions      Session[]
+  accounts      Account[]
+  cases         Case[]
+  grants        CaseGrant[]
+  staffUnit     StaffUnit?
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id             String   @id
+  expiresAt      DateTime @db.Timestamptz(3)
+  token          String
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime @updatedAt @db.Timestamptz(3)
+  ipAddress      String?
+  userAgent      String?
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  impersonatedBy String?
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime? @db.Timestamptz(3)
+  refreshTokenExpiresAt DateTime? @db.Timestamptz(3)
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime @db.Timestamptz(3)
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ---------- Runutera (backend). Semua waktu timestamptz(3), diisi aplikasi. ----------
+
+enum Stage {
+  DIAJUKAN
+  PEMERIKSAAN
+  PERLU_PERBAIKAN
+  DITERUSKAN
+  HASIL_TERKONFIRMASI
+  DITUTUP_BERALASAN
+}
+
+// Penugasan unit petugas
+model StaffUnit {
+  userId   String @id
+  unitCode String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SopVersion {
+  id            String   @id @default(cuid())
+  serviceCode   String
+  regionCode    String
+  version       String
+  url           String
+  unitCode      String // unit yang memeriksa layanan ini
+  requirements  String[] // daftar berkas untuk panduan F01; tetap ada saat AI mati
+  effectiveFrom DateTime @default(now()) @db.Timestamptz(3) // versi terbaru = berlaku paling akhir
+  cases         Case[]
+
+  @@unique([serviceCode, regionCode, version])
+}
+
+model Case {
+  id            String   @id @default(cuid())
+  receipt       String   @unique
+  ownerId       String
+  submissionKey String   @db.Uuid
+  contentHash   String
+  regionCode    String
+  serviceCode   String
+  sopVersionId  String
+  unitCode      String
+  stage         Stage
+  createdAt     DateTime @db.Timestamptz(3)
+
+  owner        User                @relation(fields: [ownerId], references: [id])
+  sopVersion   SopVersion          @relation(fields: [sopVersionId], references: [id])
+  detail       CaseDetail?
+  events       CaseEvent[]
+  grants       CaseGrant[]
+  deadlines    StageDeadline[]
+  files        FileAttachment[]
+  evidence     Evidence[]
+  verification VerificationResult?
+  pairsA       DuplicatePair[]     @relation("pairA")
+  pairsB       DuplicatePair[]     @relation("pairB")
+
+  @@unique([ownerId, submissionKey])
+  @@index([unitCode, stage])
+}
+
+// Identitas dan isian formulir: terpisah dari log peristiwa permanen
+model CaseDetail {
+  caseId   String  @id
+  formData Json
+  note     String?
+  case     Case    @relation(fields: [caseId], references: [id])
+}
+
+model CaseGrant {
+  id        String    @id @default(cuid())
+  caseId    String
+  userId    String
+  expiresAt DateTime  @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @db.Timestamptz(3)
+  case      Case      @relation(fields: [caseId], references: [id])
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@index([caseId, userId])
+}
+
+// Hanya SELECT dan INSERT untuk peran app (REVOKE di migrasi)
+model CaseEvent {
+  caseId          String
+  seq             Int
+  occurredAt      DateTime @db.Timestamptz(3)
+  actorRole       String
+  actorId         String
+  stage           Stage
+  reasonCode      String
+  destinationCode String?
+  evidenceSha256  String?
+  prevHash        String
+  hash            String
+  case            Case     @relation(fields: [caseId], references: [id])
+
+  @@id([caseId, seq])
+}
+
+model VerificationResult {
+  caseId     String   @id
+  verifiedAt DateTime @db.Timestamptz(3)
+  status     String // utuh | rusak
+  reason     String?
+  checkedSeq Int
+  case       Case     @relation(fields: [caseId], references: [id])
+}
+
+model DeadlineRule {
+  id            String          @id @default(cuid())
+  serviceCode   String
+  stage         Stage
+  version       String
+  minutes       Int
+  label         String // misalnya "Target internal demo"
+  pausable      Boolean         @default(false)
+  effectiveFrom DateTime        @default(now()) @db.Timestamptz(3) // versi dipilih saat tahap dimulai
+  deadlines     StageDeadline[]
+
+  @@unique([serviceCode, stage, version])
+}
+
+// Satu baris per instans tahap
+model StageDeadline {
+  id              String           @id @default(cuid())
+  caseId          String
+  stage           Stage
+  ruleId          String
+  calendarVersion Int
+  timezone        String           @default("Asia/Jakarta")
+  startedAt       DateTime         @db.Timestamptz(3)
+  endedAt         DateTime?        @db.Timestamptz(3)
+  case            Case             @relation(fields: [caseId], references: [id])
+  rule            DeadlineRule     @relation(fields: [ruleId], references: [id])
+  pauses          StagePause[]
+  overdue         OverdueMarker?
+  draft           EscalationDraft?
+
+  @@index([caseId, endedAt])
+}
+
+model StagePause {
+  id         String        @id @default(cuid())
+  deadlineId String
+  reason     String
+  pausedAt   DateTime      @db.Timestamptz(3)
+  resumedAt  DateTime?     @db.Timestamptz(3)
+  deadline   StageDeadline @relation(fields: [deadlineId], references: [id])
+}
+
+// Disisipkan dengan ON CONFLICT DO NOTHING: satu penanda per instans tahap
+model OverdueMarker {
+  deadlineId String        @id
+  markedAt   DateTime      @db.Timestamptz(3)
+  deadline   StageDeadline @relation(fields: [deadlineId], references: [id])
+}
+
+// Tahun yang tercakup = tahun dari isi Holiday. Jam kantor atau libur berubah = VERSI BARU, jangan ubah baris lama:
+// tenggat menyimpan calendarVersion, jadi tenggat lama tetap memakai jam lama.
+model HolidayCalendar {
+  version     Int       @id
+  source      String
+  openMinute  Int // menit sejak 00.00 WIB, 07.00 = 420
+  closeMinute Int // 15.00 = 900
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  holidays    Holiday[]
+}
+
+model Holiday {
+  calendarVersion Int
+  date            DateTime        @db.Date
+  kind            String // libur | cuti_bersama
+  calendar        HolidayCalendar @relation(fields: [calendarVersion], references: [version])
+
+  @@id([calendarVersion, date])
+}
+
+// Satu baris: selisih jam simulasi terhadap jam asli
+model SimClock {
+  id       Int    @id @default(1)
+  offsetMs BigInt @default(0)
+}
+
+// Berkas diunggah dulu (caseId kosong), lalu dilampirkan saat pengajuan atau kirim ulang
+model FileAttachment {
+  id           String     @id @default(cuid())
+  caseId       String?
+  uploadedById String
+  kind         String // asli | salinan | bukti
+  sourceId     String? // untuk salinan: berkas asli
+  filename     String
+  mimeType     String
+  size         Int
+  sha256       String
+  copyStatus   String? // ditahan | diperiksa (khusus salinan)
+  reviewedById String?
+  reviewedAt   DateTime?  @db.Timestamptz(3)
+  replacedAt   DateTime?  @db.Timestamptz(3) // asli yang sudah diganti lewat kirim ulang
+  createdAt    DateTime   @db.Timestamptz(3) // jam asli
+  case         Case?      @relation(fields: [caseId], references: [id], onDelete: Restrict)
+  data         FileData?
+  evidence     Evidence[]
+
+  @@index([caseId])
+  @@index([uploadedById, caseId])
+}
+
+// Isi berkas terpisah agar daftar tidak ikut memuatnya
+model FileData {
+  fileId String         @id
+  bytes  Bytes
+  file   FileAttachment @relation(fields: [fileId], references: [id], onDelete: Cascade)
+}
+
+model Evidence {
+  id             String          @id @default(cuid())
+  caseId         String
+  kind           String // penyerahan | hasil | pengiriman_draf
+  sha256         String // hash bukti; dicatat di peristiwa sebagai evidenceSha256
+  confirmsActive Boolean         @default(false) // dicatat petugas: bukti instansi mengonfirmasi kepesertaan aktif
+  reference      String?
+  fileId         String?
+  createdAt      DateTime        @db.Timestamptz(3)
+  case           Case            @relation(fields: [caseId], references: [id])
+  file           FileAttachment? @relation(fields: [fileId], references: [id])
+}
+
+// Satu draf per keterlambatan
+model EscalationDraft {
+  id             String        @id @default(cuid())
+  deadlineId     String        @unique
+  status         String // draf | disetujui | dikirim
+  content        Json?
+  reviewedById   String?
+  approvedAt     DateTime?     @db.Timestamptz(3)
+  sentEvidenceId String?
+  createdAt      DateTime      @db.Timestamptz(3)
+  deadline       StageDeadline @relation(fields: [deadlineId], references: [id])
+}
+
+model DuplicatePair {
+  id          String    @id @default(cuid())
+  caseAId     String
+  caseBId     String
+  reason      String
+  decision    String? // berkaitan | berbeda
+  decidedById String?
+  decidedAt   DateTime? @db.Timestamptz(3)
+  caseA       Case      @relation("pairA", fields: [caseAId], references: [id])
+  caseB       Case      @relation("pairB", fields: [caseBId], references: [id])
+
+  @@unique([caseAId, caseBId])
+}
+
+model AiJob {
+  id           String    @id @default(cuid())
+  module       String // A02 | A03 | A04
+  subjectId    String
+  inputVersion Int
+  status       String // antre | berjalan | selesai | gagal | timed_out
+  attempts     Int       @default(0)
+  deadlineAt   DateTime? @db.Timestamptz(3)
+  result       Json?
+  error        String?
+  createdAt    DateTime  @db.Timestamptz(3)
+  updatedAt    DateTime  @db.Timestamptz(3)
+
+  @@unique([module, subjectId, inputVersion])
+  @@map("ai_job")
+}
+
+// Sakelar aktif/mati per modul AI
+model AiModule {
+  module  String  @id
+  enabled Boolean @default(false)
+}

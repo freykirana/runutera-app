@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:18   # jangan "latest"; Prisma 7 mendukung sampai 18
+    # zona server sengaja bukan UTC agar opsi TimeZone=UTC di lib/prisma.ts ikut teruji
+    command: ["postgres", "-c", "timezone=Asia/Jakarta"]
+    environment:
+      POSTGRES_USER: owner
+      POSTGRES_PASSWORD: owner
+      POSTGRES_DB: runutera
+    ports: ["5433:5432"]   # 5432 dipakai PostgreSQL bawaan di mesin ini
+    volumes: ["pgdata:/var/lib/postgresql"]
+volumes:
+  pgdata:
