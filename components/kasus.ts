@@ -21,13 +21,14 @@ export const LENCANA_TAHAP: Record<string, PillTone> = {
   DIAJUKAN: "netral", PEMERIKSAAN: "info", PERLU_PERBAIKAN: "peringatan", DITERUSKAN: "info", HASIL_TERKONFIRMASI: "sukses", DITUTUP_BERALASAN: "aksen",
 };
 
-export type StatusTenggat = "berjalan" | "lewat" | "dijeda" | "menunggu_konfirmasi" | "menunggu_informasi";
+export type StatusTenggat = "berjalan" | "lewat" | "dijeda" | "menunggu_konfirmasi" | "menunggu_informasi" | "selesai";
 export const LENCANA_TENGGAT: Record<StatusTenggat, [PillTone, string]> = {
   berjalan: ["sukses", "Berjalan"],
   lewat: ["galat", "Lewat target"],
   dijeda: ["peringatan", "Dijeda"],
   menunggu_konfirmasi: ["info", "Menunggu konfirmasi petugas"],
   menunggu_informasi: ["netral", "Menunggu informasi"],
+  selesai: ["netral", "Selesai"], // tahap akhir; label "Selesai" atau "Ditutup" dari backend
 };
 
 // Bentuk GET /api/cases/{receipt} yang dipakai halaman warga (docs/kontrak-api.md)

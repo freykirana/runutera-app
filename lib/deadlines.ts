@@ -25,11 +25,16 @@ export async function stateOf(d: OpenDeadline, now: Date) {
     d.pauses.map((p) => ({ from: p.pausedAt.getTime(), to: p.resumedAt?.getTime() ?? null })), now.getTime());
 }
 
+// Tahap akhir: kasus selesai, tenggat tidak dihitung lagi (hanya tampilan saat dibaca; data tenggat tidak diubah)
+const FINAL_LABEL: Partial<Record<string, string>> = { HASIL_TERKONFIRMASI: "Selesai", DITUTUP_BERALASAN: "Ditutup" };
+
 export async function deadlineView(caseId: string, now: Date) {
+  const { stage } = await prisma.case.findUniqueOrThrow({ where: { id: caseId }, select: { stage: true } });
+  const final = FINAL_LABEL[stage];
+  if (final) return { label: final, status: "selesai" as const };
   const d = await openDeadline(caseId);
   if (!d && await awaitingComplete(prisma, caseId)) return { label: "Menunggu petugas menyatakan berkas lengkap", status: "menunggu_konfirmasi" as const };
   if (!d) {
-    const { stage } = await prisma.case.findUniqueOrThrow({ where: { id: caseId }, select: { stage: true } });
     return { label: stage === "PERLU_PERBAIKAN" ? "Menunggu perbaikan dari pemohon" : NO_DEADLINE_LABEL, status: "menunggu_informasi" as const };
   }
   const s = await stateOf(d, now);

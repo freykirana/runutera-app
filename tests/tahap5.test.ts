@@ -174,6 +174,31 @@ test("tahap tanpa aturan (diteruskan ke instansi) tidak memakai target 30 menit:
   assert.equal(await prisma.deadlineRule.count({ where: { serviceCode: FIXED, stage: { in: ["DITERUSKAN", "HASIL_TERKONFIRMASI"] } } }), 0);
 });
 
+test("hasil terkonfirmasi: status selesai, label Selesai, tanpa sisa atau lewat, di halaman kasus dan antrean", async () => {
+  await setClock("2027-12-27T08:10");
+  const r = await caseInReview(FIXED);
+  const kirim = (kind: string) => evidenceRoute.POST(send("POST", `/api/cases/${r}/evidence`, "petugas", { kind, reference: "x" }), ctx(r)).then((x) => x.json());
+  assert.equal((await move(r, { toStage: "DITERUSKAN", reasonCode: "DITERUSKAN", destinationCode: "BPJS", evidenceId: (await kirim("penyerahan")).id })).status, 201);
+  assert.equal((await move(r, { toStage: "HASIL_TERKONFIRMASI", reasonCode: "HASIL", evidenceId: (await kirim("hasil")).id })).status, 201);
+  await setClock("2027-12-27T09:00"); // jauh melewati target 15 menit (jam diatur maju saja: tes terakhir memakai 14.50)
+  const expected = { label: "Selesai", status: "selesai" };
+  assert.deepEqual((await view(r)).deadline, expected);
+  const queue = await (await queueRoute.GET(http("/api/queue", "petugas"))).json();
+  const row = queue.find((c: { receipt: string }) => c.receipt === r);
+  if (row) assert.deepEqual(row.deadline, expected);
+});
+
+test("ditutup beralasan dari pemeriksaan: status selesai, label Ditutup, tenggat tidak menjadi lewat", async () => {
+  await setClock("2027-12-27T09:10");
+  const r = await caseInReview(FIXED);
+  assert.equal((await move(r, { toStage: "DITUTUP_BERALASAN", reasonCode: "DITUTUP" })).status, 201);
+  await setClock("2027-12-27T10:00");
+  assert.deepEqual((await view(r)).deadline, { label: "Ditutup", status: "selesai" });
+  const kasus = await prisma.case.findUniqueOrThrow({ where: { receipt: r }, select: { id: true } });
+  assert.equal(await prisma.stageDeadline.count({ where: { caseId: kasus.id, endedAt: null } }), 0);
+  assert.equal(await prisma.caseEvent.count({ where: { caseId: kasus.id, reasonCode: "TENGGAT_TERLAMPAUI" } }), 0);
+});
+
 // Terakhir di file ini: versi kalender baru langsung dipakai semua tahap yang dimulai sesudahnya
 test("jam kantor diubah lewat versi kalender baru: tenggat lama tetap, tahap baru memakai jam baru", async () => {
   await setClock("2027-12-27T14:50"); // Senin; sisa 5 menit pindah ke Selasa pagi
