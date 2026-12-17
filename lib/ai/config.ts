@@ -22,7 +22,7 @@ const ALLOWED_PROVIDERS: ReadonlySet<LlmProviderKind> = new Set([
 /** Hanya huruf, angka, titik, garis bawah, dan tanda hubung (mencegah manipulasi path URL). */
 const SAFE_MODEL_NAME = /^[a-zA-Z0-9._-]{2,64}$/;
 
-export const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash-lite";
+export const DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite";
 export const DEFAULT_GROQ_MODEL = "llama-3.1-8b-instant";
 export const DEFAULT_TIMEOUT_MS = 12_000;
 export const MIN_TIMEOUT_MS = 1_000;
