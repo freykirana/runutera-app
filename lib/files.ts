@@ -139,7 +139,12 @@ export async function listFiles(user: SessionUser, c: { id: string; ownerId: str
     orderBy: { createdAt: "asc" },
     select: { id: true, kind: true, sourceId: true, filename: true, mimeType: true, size: true, copyStatus: true, replacedAt: true, createdAt: true },
   });
-  return files.map((f) => ({ ...f, filename: maskText(f.filename), canOpen: canOpenFile(user, c.ownerId, f) }));
+  // Pendamping: nama berkas asli bisa memuat nama atau NIK pemohon, jadi diganti nama generik berurutan (urut waktu unggah)
+  let asli = 0;
+  return files.map((f) => ({
+    ...f, filename: user.role === "pendamping" && f.kind === "asli" ? `Berkas asli ${++asli}` : maskText(f.filename),
+    canOpen: canOpenFile(user, c.ownerId, f),
+  }));
 }
 
 // Berkas draf milik pengunggah ini; ID asing atau ganda ditolak

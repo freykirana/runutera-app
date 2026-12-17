@@ -47,7 +47,8 @@ export async function GET(req: Request, { params }: Ctx) {
       deadline,
       // memuat NIK dan nomor HP: pendamping tidak menerimanya sama sekali
       formData: user.role === "petugas" || c.ownerId === user.id ? detail?.formData : undefined,
-      note: detail?.note ? maskText(detail.note) : null,
+      // catatan pemohon juga bisa memuat data pribadi: pendamping tidak menerimanya (kuncinya tidak ada)
+      note: user.role === "petugas" || c.ownerId === user.id ? (detail?.note ? maskText(detail.note) : null) : undefined,
       files,
       escalations,
       aiJobs,

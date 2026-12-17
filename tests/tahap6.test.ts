@@ -240,6 +240,28 @@ test("hak buka berkas: asli untuk pemilik dan petugas; salinan setelah diperiksa
   assert.equal((await openFile("pendamping", copy.id)).status, 404);
 });
 
+test("tampilan pendamping: nama berkas asli generik, tanpa catatan dan isian; pemilik dan petugas tetap lengkap", async () => {
+  const files = [await draft("warga", "isi kk", "kk-sari-wulandari.pdf"), await draft("warga", "isi faskes", "faskes-sari.pdf")];
+  const r = await newCase({ fileIds: files, note: "Catatan pribadi Sari Wulandari, Jl. Contoh 1",
+    formData: { nama: "Sari Wulandari", nik: "3374999999990001", noHp: "081299990001", alamat: "Jl. Contoh 1" } });
+  await grant(r);
+
+  const seen = await view("pendamping", r);
+  assert.deepEqual(seen.files.map((f: { id: string; kind: string; filename: string; canOpen: boolean; replacedAt: null }) =>
+    [f.id, f.kind, f.filename, f.canOpen, f.replacedAt]), [[files[0], "asli", "Berkas asli 1", false, null], [files[1], "asli", "Berkas asli 2", false, null]]);
+  assert.equal("note" in seen, false);
+  assert.equal("formData" in seen, false);
+  const json = JSON.stringify(seen).toLowerCase();
+  for (const secret of ["sari", "wulandari", "kk-", "faskes", "3374999999990001", "081299990001", "jl. contoh"]) assert.equal(json.includes(secret), false, secret);
+
+  for (const who of ["warga", "petugas"]) {
+    const full = await view(who, r);
+    assert.deepEqual(full.files.map((f: { filename: string }) => f.filename), ["kk-sari-wulandari.pdf", "faskes-sari.pdf"], who);
+    assert.equal(full.note, "Catatan pribadi Sari Wulandari, Jl. Contoh 1", who);
+    assert.equal(full.formData.nik, "3374999999990001", who);
+  }
+});
+
 test("berkas bukti: petugas dan pemilik, bukan pendamping; hash berkas ikut dalam hash bukti", async () => {
   const r = await newCase();
   await grant(r);
@@ -271,7 +293,8 @@ test("daftar dan halaman resi tidak memuat isi berkas, NIK, atau nomor HP", asyn
       const body = JSON.stringify(await view(who, r));
       assert.ok(!body.includes(secret));
       assert.doesNotMatch(body, /3374|0812|"bytes"|"data"/);
-      assert.match(body, /\[disamarkan\]/);
+      // pendamping tidak menerima nama berkas asli maupun catatan, jadi tak ada yang perlu disamarkan
+      if (who !== "pendamping") assert.match(body, /\[disamarkan\]/);
     }
     assert.equal((await queueRoute.GET(http("/api/queue", "petugas"))).status, 200);
   } finally {
