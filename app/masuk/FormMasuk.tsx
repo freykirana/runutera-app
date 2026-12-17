@@ -2,10 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import Notice from "@/components/Notice";
+import { safePath } from "@/components/alamat";
 
 const HOME: Record<string, string> = { warga: "/saya", pendamping: "/pendamping", petugas: "/petugas" };
-// Hanya jalur di situs ini: "//contoh.com" atau "/\contoh.com" bisa membawa ke situs lain
-const safePath = (p?: string) => (p && p.startsWith("/") && !p.startsWith("//") && !p.startsWith("/\\") ? p : undefined);
 
 const label = { fontSize: 14, fontWeight: 500, color: "#142B49" } as const;
 const input = { width: "100%", height: 46, boxSizing: "border-box", borderRadius: 12, border: "1px solid #8EBCE6", background: "#fff", fontFamily: "inherit", fontSize: 15, color: "#142B49" } as const;
