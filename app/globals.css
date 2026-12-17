@@ -1,52 +1,135 @@
 @import "tailwindcss";
 
+/* Palet dan token dari docs/desain/README_Desain_Runutera.md bagian 1 dan 2 */
 @theme {
-  /* Surface and text */
-  --color-background: #ffffff;
-  --color-surface: #f3f4f6;
-  --color-border: #d1d5db;
-  --color-foreground: #111827;
-  --color-muted: #4b5563;
+  --color-navy: #142b49;
+  --color-biru: #397db8;
+  --color-biru-sekunder: #8ebce6;
+  --color-biru-lembut: #e5f1f8;
+  --color-latar: #f8fafc;
+  --color-teks: #263445;
+  --color-teks-sekunder: #6b7280;
 
-  /* Brand */
-  --color-primary: #1d4ed8;
-  --color-primary-strong: #1e3a8a;
-  --color-on-primary: #ffffff;
+  --color-sukses: #17843f;
+  --color-info: #3370d5;
+  --color-peringatan: #a06707;
+  --color-galat: #d23c3c;
+  --color-aksen: #6b5cf6;
 
-  /* Status: text color plus a soft background */
-  --color-success: #166534;
-  --color-success-soft: #dcfce7;
-  --color-warning: #92400e;
-  --color-warning-soft: #fef3c7;
-  --color-danger: #991b1b;
-  --color-danger-soft: #fee2e2;
-  --color-info: #1e40af;
-  --color-info-soft: #dbeafe;
-  --color-neutral: #374151;
-  --color-neutral-soft: #f3f4f6;
-
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-logo: var(--font-archivo), system-ui, sans-serif;
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+  margin: 0;
+  background: var(--color-latar);
+  color: var(--color-teks);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.55;
 }
 
-/* Countdown digits must not jump as they change. */
-.tabular {
-  font-variant-numeric: tabular-nums;
+a { color: var(--color-biru); }
+a:hover { color: var(--color-navy); }
+a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 3px solid var(--color-biru);
+  outline-offset: 2px;
 }
+
+/* Kelas bersama dari papan desain (*.dc.html) */
+.card {
+  background: #fff;
+  border: 1px solid var(--color-biru-lembut);
+  border-radius: 16px;
+  box-shadow: 0 2px 14px rgba(20, 43, 73, 0.07);
+  box-sizing: border-box;
+}
+.mono { font-family: var(--font-mono); }
+.lbl { display: block; font-size: 14px; font-weight: 600; color: var(--color-navy); margin-bottom: 6px; }
+.fld {
+  width: 100%;
+  height: 46px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 1.5px solid var(--color-biru-sekunder);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--color-teks);
+  background: #fff;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 26px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid var(--color-navy);
+  background: var(--color-navy);
+  color: #fff;
+  white-space: nowrap;
+}
+.btn:hover { color: #fff; }
+.btn2, .btn2:hover { background: transparent; color: var(--color-navy); }
+
+/* Panah <details> pada "Pertanyaan yang sering muncul" (papan PanduanBaru) */
+summary::-webkit-details-marker { display: none; }
+.chev { flex: none; transition: transform 0.12s ease-out; }
+details[open] > summary .chev { transform: rotate(180deg); }
+
+th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-teks-sekunder);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--color-biru-lembut);
+  background: var(--color-latar);
+  white-space: nowrap;
+}
+td { padding: 13px 16px; border-bottom: 1px solid var(--color-biru-lembut); font-size: 15px; vertical-align: middle; }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Menu akun di header (papan MenuAkun: .acc a:hover) */
+.akun-item { background: none; }
+.akun-item:hover { background: #E5F1F8; }
+/* Panel jam simulasi terbuka: isi halaman diredupkan (papan PetugasJam) */
+body.jam-buka main{opacity:.55}
+
+/* Toast (papan Toast): masuk dari bawah sambil memudar 160 ms, keluar memudar 120 ms, ikon memuat berputar */
+.toast { animation: toast-masuk 160ms ease-out; }
+.toast[data-keluar] { animation: toast-keluar 120ms ease-in forwards; }
+.toast-putar { animation: toast-putar 0.9s linear infinite; }
+@keyframes toast-masuk { from { opacity: 0; transform: translateY(8px); } }
+@keyframes toast-pudar { from { opacity: 0; } }
+@keyframes toast-keluar { to { opacity: 0; } }
+@keyframes toast-putar { to { transform: rotate(360deg); } }
+/* Gerak dikurangi: hanya memudar. Mengalahkan aturan umum di atas yang memendekkan semua animasi. */
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: toast-pudar 160ms ease-out !important; }
+  .toast[data-keluar] { animation: toast-keluar 120ms ease-in forwards !important; }
+  .toast-putar { animation: none !important; }
+}
+
+/* Tautan di dalam halaman bergulir halus. Jaraknya setara tinggi header yang menempel (72px + garis 1px;
+   header Beranda 80px + 1px) supaya judul bagian tidak tertutup. data-scroll-behavior di layout membuat
+   perpindahan halaman tetap langsung. Gerak dikurangi: langsung tanpa animasi. */
+html { scroll-behavior: smooth; scroll-padding-top: 73px; }
+html:has(.header-beranda) { scroll-padding-top: 81px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
