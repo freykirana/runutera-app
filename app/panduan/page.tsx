@@ -310,9 +310,6 @@ export default async function Panduan() {
             <p style={{ margin: "8px 0 0", fontSize: "15px", color: "#263445" }}>
               Loket Dinas Sosial Kota Semarang. Untuk memantau kepesertaan, gunakan juga Mobile JKN.
             </p>
-            <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#6B7280" }}>
-              [alamat dan jam loket dari SOP]
-            </p>
           </div>
         </aside>
       </main>
