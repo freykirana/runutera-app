@@ -5,6 +5,7 @@ import KartuStatus from "@/components/resi/KartuStatus";
 import { bacaResi, KepalaResi, TataResi } from "@/components/resi/KepalaResi";
 import Riwayat from "@/components/resi/Riwayat";
 import { requirePage } from "@/components/sesi";
+import { DEFAULT_FOLLOW_UP } from "@/lib/escalation-templat";
 import BerkasPetugas from "./BerkasPetugas";
 import { Duplikat, Integritas } from "./Samping";
 import Tindakan from "./Tindakan";
@@ -47,7 +48,7 @@ export default async function KasusPetugas({ params }: PageProps<"/petugas/kasus
             <Riwayat kasus={kasus} petugas />
           </>}
           samping={<>
-            <Tindakan kasus={kasus} />
+            <Tindakan kasus={kasus} templat={DEFAULT_FOLLOW_UP} />
             {(kasus.duplicates ?? []).length > 0 && <Duplikat pasangan={kasus.duplicates!} />}
             <Integritas resi={kasus.receipt} />
           </>} />
