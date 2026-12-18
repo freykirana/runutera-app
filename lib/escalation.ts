@@ -5,11 +5,10 @@ import { simNow } from "./clock";
 import { NO_DEADLINE_LABEL, stateOf } from "./deadlines";
 import { renderEscalationPdf } from "./escalation-pdf";
 import { appendEvent, lockCase } from "./events";
+import { DEFAULT_FOLLOW_UP } from "./escalation-templat";
 import { ensureOverdue, sealCase } from "./history";
 import { maskText } from "./mask";
 import { prisma } from "./prisma";
-
-const DEFAULT_FOLLOW_UP = "Mohon memeriksa penyebab keterlambatan pada tahap di atas, menyelesaikan tahap tersebut, dan menyampaikan perkiraan waktu penyelesaiannya kepada petugas Runutera.";
 
 // Riwayat harus utuh dan tercakup checkpoint sebelum draf dicetak atau disetujui
 async function requireIntact(caseId: string) {

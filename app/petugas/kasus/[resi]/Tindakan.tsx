@@ -75,7 +75,8 @@ function Referensi({ id, label, placeholder }: { id: string; label: string; plac
 type Hasil = { kode?: string; checkpoint?: string };
 type Aksi = (f: FormData, tombol: string) => Promise<Hasil>;
 
-export function Formulir({ jenis, kasus, selesai }: { jenis: Jenis; kasus: Kasus; selesai: (checkpoint?: string) => void }) {
+// templat: teks yang sama dengan PDF bila draf belum diisi A03 (DEFAULT_FOLLOW_UP, dikirim dari halaman server)
+export function Formulir({ jenis, kasus, selesai, templat = "" }: { jenis: Jenis; kasus: Kasus; selesai: (checkpoint?: string) => void; templat?: string }) {
   const [galat, setGalat] = useState("");
   const [proses, setProses] = useState(false);
   const r = kasus.receipt;
@@ -150,7 +151,7 @@ export function Formulir({ jenis, kasus, selesai }: { jenis: Jenis; kasus: Kasus
       <div><button type="submit" style={TOMBOL_KECIL}>Catat hasil</button></div></>,
     (f) => bukti(f, "hasil", (evidenceId) => pindah("HASIL_TERKONFIRMASI", String(f.get("kode")), { evidenceId }), f.get("aktif") === "on"));
     case "draf": return kartu("Dibuat otomatis satu kali per keterlambatan. Setujui teks yang tampil di layar.", <>
-      <div><label className="lbl" htmlFor="d1">Permintaan tindak lanjut {draftAi && <span style={{ background: "rgba(107,92,246,.15)", border: "1px solid #6B5CF6", boxSizing: "border-box", color: "#142B49", fontSize: 12, fontWeight: 600, borderRadius: 4, padding: "1px 7px", marginLeft: 6 }}>Saran AI</span>}</label><textarea id="d1" name="isi" className="fld" rows={5} maxLength={2000} defaultValue={draf?.content ?? ""} style={{ height: "auto", padding: "12px 14px" }} /><div style={petunjuk}>Paling banyak 2.000 karakter.</div></div>
+      <div><label className="lbl" htmlFor="d1">Permintaan tindak lanjut {draftAi && <span style={{ background: "rgba(107,92,246,.15)", border: "1px solid #6B5CF6", boxSizing: "border-box", color: "#142B49", fontSize: 12, fontWeight: 600, borderRadius: 4, padding: "1px 7px", marginLeft: 6 }}>Saran AI</span>}</label><textarea id="d1" name="isi" className="fld" rows={5} maxLength={2000} defaultValue={draf?.content || templat} style={{ height: "auto", padding: "12px 14px" }} /><div style={petunjuk}>Paling banyak 2.000 karakter.</div></div>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}><button type="submit" style={TOMBOL_KECIL}>Setujui draf</button>{draf && <a href={`/api/cases/${r}/pdf?escalationId=${draf.id}`} style={TOMBOL_KECIL2}>Unduh PDF draf</a>}</div></>,
     async (f) => {
       if (!draf) return { kode: "tidak_ada_draf" };
@@ -173,7 +174,7 @@ export function Formulir({ jenis, kasus, selesai }: { jenis: Jenis; kasus: Kasus
   }
 }
 
-export default function Tindakan({ kasus }: { kasus: Kasus }) {
+export default function Tindakan({ kasus, templat }: { kasus: Kasus; templat: string }) {
   const router = useRouter();
   const [buka, setBuka] = useState<Jenis | null>(null);
   const [catatan, setCatatan] = useState("");
@@ -189,7 +190,7 @@ export default function Tindakan({ kasus }: { kasus: Kasus }) {
         {catatan && <div style={{ marginTop: 12 }}><Galat>{catatan}</Galat></div>}
       </section>
       {buka && daftar.includes(buka) && (
-        <Formulir key={buka} jenis={buka} kasus={kasus} selesai={(cp) => { setBuka(null); setCatatan(CATATAN_CHECKPOINT[cp ?? ""] ?? ""); router.refresh(); }} />
+        <Formulir key={buka} jenis={buka} kasus={kasus} templat={templat} selesai={(cp) => { setBuka(null); setCatatan(CATATAN_CHECKPOINT[cp ?? ""] ?? ""); router.refresh(); }} />
       )}
     </>
   );
